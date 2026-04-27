@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movement OS | KIN-013 Phase 2 (Week 3)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #050505; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3 { 
+            font-family: 'Playfair Display', serif; 
+        }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 0; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+        
+        .phase-content { display: none; }
+        .phase-content.active { display: block; animation: fadeIn 0.3s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col md:flex-row overflow-hidden">
+
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-[#333333] bg-[#050505] p-8 flex flex-col overflow-y-auto">
+        <div class="mb-12">
+            <p class="text-xs tracking-widest text-gray-500 font-bold uppercase mb-2">Protocol</p>
+            <h1 class="text-2xl text-white">KIN-013_P2_W3</h1>
+            <p class="text-sm text-gray-400 mt-2">Phase 2: Leverage (Wunda/Barrel)</p>
+        </div>
+
+        <nav class="flex-1 space-y-4" id="nav-menu">
+            <button onclick="switchPhase('primer')" class="nav-btn w-full text-left p-4 border border-[#333333] bg-[#111111] hover:border-gray-500 transition-colors active-nav">
+                <span class="text-xs text-gray-500 block mb-1">0:00 - 10:00</span>
+                <span class="font-semibold tracking-wide">1. Primer (Mat)</span>
+            </button>
+            <button onclick="switchPhase('anchor')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">10:00 - 25:00</span>
+                <span class="font-semibold tracking-wide">2. Anchor (Chair)</span>
+            </button>
+            <button onclick="switchPhase('crucible')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">25:00 - 40:00</span>
+                <span class="font-semibold tracking-wide">3. Crucible (Barrel)</span>
+            </button>
+            <button onclick="switchPhase('unwind')" class="nav-btn w-full text-left p-4 border border-[#333333] hover:border-gray-500 transition-colors">
+                <span class="text-xs text-gray-500 block mb-1">40:00 - 50:00</span>
+                <span class="font-semibold tracking-wide">4. Integration (Splits)</span>
+            </button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 bg-[#050505] p-8 md:p-16 overflow-y-auto" id="content-area">
+        
+        <div id="primer" class="phase-content active">
+            <h2 class="text-4xl mb-2">The Primer (Decompress)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Mat - Thread the Needle</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Quadruped Setup (Neutral spine)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Reach under and rotate (Exhale)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none focus:ring-0 w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Open chest to ceiling (Inhale)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Thoracic rotation without pelvic shift. Anchor the knees evenly.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Wring out your lungs like a wet towel."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Shifting the hips off-center to buy false rotational range in the ribs.</p>
+            </div>
+        </div>
+
+        <div id="anchor" class="phase-content">
+            <h2 class="text-4xl mb-2">The Anchor (Stabilize)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Chair - Forward Step Down</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Upright posture (Stand on Chair)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Eccentric pedal press (Slow descent)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Glute-driven return to top</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">VMO tracking over 2nd toe. Prevent ASIS hiking on the pressing leg.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Lower yourself like a smooth glass elevator. No bouncing."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border border-red-900/50 bg-[#110505] p-8 border-l-4 border-l-red-500">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">CRITICAL Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Right hip hiking up to the ribs to press the pedal down. (Regress spring if this happens).</p>
+            </div>
+        </div>
+
+        <div id="crucible" class="phase-content">
+            <h2 class="text-4xl mb-2">The Crucible (Tax)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Ladder Barrel - Arch & Twist</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Feet hooked securely in ladder</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Extend backward over the barrel</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Twist Torso Right / Left</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Return to vertical sitting</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Rotation above T12 while actively resisting gravity pulling into deep extension.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Grow into a spiraling barber pole reaching up to the ceiling."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Hinging flat at the lumbar spine instead of articulating smoothly over the barrel's curve.</p>
+            </div>
+        </div>
+
+        <div id="unwind" class="phase-content">
+            <h2 class="text-4xl mb-2">The Integration (Unwind)</h2>
+            <p class="text-gray-400 mb-12 uppercase tracking-widest text-sm">Ladder Barrel - Splits Prep & Swan</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="bg-[#111111] border border-[#333333] p-8">
+                    <h3 class="text-xl mb-4 text-gray-300">Execution Steps</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Ballet Stretch: Leg extended on barrel (Square hips)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Active hamstring glide (Engage quad)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <input type="checkbox" class="mt-1 mr-4 bg-[#050505] border-[#333333] rounded-none w-5 h-5 cursor-pointer">
+                            <span class="text-gray-300 leading-relaxed">Swan dive over barrel (Thoracic extension)</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="space-y-8">
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Wolf Cue</h3>
+                        <p class="text-gray-200">Active eccentric hamstring release paired with anterior chain extension.</p>
+                    </div>
+                    <div class="bg-[#111111] border border-[#333333] p-8">
+                        <h3 class="text-sm uppercase tracking-widest text-gray-500 mb-2">The Shepherd Cue</h3>
+                        <p class="text-gray-200 italic font-light">"Shine your heart past your toes."</p>
+                    </div>
+                </div>
+            </div>
+            <div class="border border-red-900/50 bg-[#110505] p-8">
+                <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Safety Gate (QA Fail)</h3>
+                <p class="text-red-200 text-lg">Tucking the tailbone under (posterior tilt) just to make the leg reach the barrel.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function switchPhase(phaseId) {
+            document.querySelectorAll('.phase-content').forEach(el => { el.classList.remove('active'); });
+            document.getElementById(phaseId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('bg-[#111111]'); });
+            event.currentTarget.classList.add('bg-[#111111]');
+        }
+    </script>
+</body>
+</html>
